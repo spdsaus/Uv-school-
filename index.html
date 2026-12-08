@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UV Schools | AI Discovery Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #111827, #030712);
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 24px;
+    }
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    h1 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.5px; }
+    p { color: #9ca3af; max-width: 420px; line-height: 1.6; margin: 0 0 32px; font-size: 15px; }
+    .hint { font-size: 13px; color: #6b7280; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="badge">● LIVE AI DISCOVERY SESSION</div>
+  <h1>UV Schools × AI Executive Assistant</h1>
+  <p>Welcome, Duad. Tap the green call button in the bottom-right corner to begin our 5-minute workflow discovery session with <strong>Alia</strong>.</p>
+  <div class="hint">Allow microphone access when prompted • No download required</div>
+
+  <script>
+    var vapiInstance = null;
+    const assistant = "dd7db183-f45c-454a-868b-7ccc78ff1d76";
+    const apiKey = "f7a776eb-fb53-4e7c-b107-c0c6396cab4b";
+    const buttonConfig = {
+      position: "bottom-right",
+      offset: "40px",
+      width: "64px",
+      height: "64px",
+      idle: { color: "rgb(16, 185, 129)", type: "pill", title: "Start Discovery Call", subtitle: "Speak with Alia" },
+      loading: { color: "rgb(245, 158, 11)", type: "pill", title: "Connecting...", subtitle: "Please wait" },
+      active: { color: "rgb(239, 68, 68)", type: "pill", title: "Call Active", subtitle: "Tap to end call" }
+    };
+    (function (d, t) {
+      var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      g.src = "https://" + "cdn." + "jsdelivr" + ".net/gh/VapiAI/html-script-tag" + String.fromCharCode(64) + "latest/dist/assets/index.js";
+      g.defer = true;
+      g.async = true;
+      s.parentNode.insertBefore(g, s);
+      g.onload = function () {
+        vapiInstance = window.vapiSDK.run({ apiKey: apiKey, assistant: assistant, config: buttonConfig });
+      };
+    })(document, "script");
+  </script>
+</body>
+</html>
